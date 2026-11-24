@@ -1,16 +1,17 @@
+import { TanStackDevtools } from '@tanstack/react-devtools'
 import {
   HeadContent,
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
+import { NotFound } from './-comps'
 
 interface MyRouterContext {
   queryClient: QueryClient
@@ -39,6 +40,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -54,7 +56,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             openAsModal: true,
             hideUntilHover: true,
             position: 'bottom-left',
-            triggerMode: 'floating',
+            triggerMode: 'fixed',
           }}
           plugins={[
             {

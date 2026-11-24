@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppAboutRouteImport } from './routes/_app/about'
+import { Route as AppAboutSplatRouteImport } from './routes/_app/about.$'
 
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
@@ -22,32 +22,32 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
-const AppAboutRoute = AppAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const AppAboutSplatRoute = AppAboutSplatRouteImport.update({
+  id: '/about/$',
+  path: '/about/$',
   getParentRoute: () => AppRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
-  '/about': typeof AppAboutRoute
+  '/about/$': typeof AppAboutSplatRoute
 }
 export interface FileRoutesByTo {
-  '/about': typeof AppAboutRoute
   '/': typeof AppIndexRoute
+  '/about/$': typeof AppAboutSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
-  '/_app/about': typeof AppAboutRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/about/$': typeof AppAboutSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths: '/' | '/about/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/about' | '/'
-  id: '__root__' | '/_app' | '/_app/about' | '/_app/'
+  to: '/' | '/about/$'
+  id: '__root__' | '/_app' | '/_app/' | '/_app/about/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -70,24 +70,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_app/about': {
-      id: '/_app/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AppAboutRouteImport
+    '/_app/about/$': {
+      id: '/_app/about/$'
+      path: '/about/$'
+      fullPath: '/about/$'
+      preLoaderRoute: typeof AppAboutSplatRouteImport
       parentRoute: typeof AppRouteRoute
     }
   }
 }
 
 interface AppRouteRouteChildren {
-  AppAboutRoute: typeof AppAboutRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppAboutSplatRoute: typeof AppAboutSplatRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
-  AppAboutRoute: AppAboutRoute,
   AppIndexRoute: AppIndexRoute,
+  AppAboutSplatRoute: AppAboutSplatRoute,
 }
 
 const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
