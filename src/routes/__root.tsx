@@ -37,7 +37,16 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Portfolio Monsco',
+        name: 'color-scheme',
+        content: 'light dark',
+      },
+      {
+        title: 'Muhammad Varza Andi Zainuri — Full-Stack Developer',
+      },
+      {
+        name: 'description',
+        content:
+          'Muhammad Varza Andi Zainuri is a full-stack developer building thoughtful digital experiences.',
       },
     ],
     links: [
@@ -45,7 +54,6 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         rel: 'stylesheet',
         href: appCss,
       },
-      { rel: 'icon', href: '/drizzle.svg' },
     ],
   }),
   shellComponent: RootDocument,
