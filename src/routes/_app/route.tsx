@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
-import { GoHome, TogTheme } from '../-comps'
+import { BaseLayout } from '../-comps'
 
 export const Route = createFileRoute('/_app')({
   component: RouteComponent,
@@ -7,16 +7,8 @@ export const Route = createFileRoute('/_app')({
 
 function RouteComponent() {
   return (
-    <div className="px-3 py-1.5">
-      <header className="w-fit mx-auto mb-1.5">
-        <TogTheme />
-      </header>
-
+    <BaseLayout>
       <Outlet />
-
-      <footer className="w-fit mx-auto mt-5">
-        <GoHome />
-      </footer>
-    </div>
+    </BaseLayout>
   )
 }

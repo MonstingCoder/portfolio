@@ -11,10 +11,19 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
-import { NotFound } from './-comps'
+import { ErrorPage, NotFound, Spinner } from './-comps'
 
 interface MyRouterContext {
   queryClient: QueryClient
+
+  // my ulah :
+  auth: {
+    isAuthed: boolean
+    user: {
+      name: string
+      role: 'user' | 'admin'
+    }
+  }
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
@@ -41,6 +50,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,
+  pendingComponent: Spinner,
+  errorComponent: ErrorPage,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {

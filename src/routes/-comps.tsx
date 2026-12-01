@@ -3,8 +3,38 @@ import type { ReactNode } from 'react'
 import type { IconType } from 'react-icons/lib'
 
 import { Link, useMatchRoute } from '@tanstack/react-router'
-import { LuHouse, LuMoon, LuSun } from 'react-icons/lu'
+import {
+  LuHouse,
+  LuLoaderCircle,
+  LuMoon,
+  LuRefreshCw,
+  LuSun,
+} from 'react-icons/lu'
 import { Route as indexRoute } from './_app'
+
+export function ErrorPage() {
+  return (
+    <div className="fixed inset-0 flex items-center justify-center">
+      <GoHome />
+    </div>
+  )
+}
+
+export function Spinner() {
+  return (
+    <div className="fixed inset-0 flex items-center justify-center">
+      <LuLoaderCircle size={50} className="animate-spin grow" />
+    </div>
+  )
+}
+
+export function ReloadPage() {
+  return (
+    <Link to="." reloadDocument className="btn btn-info btn-link">
+      <LuRefreshCw size={30} />
+    </Link>
+  )
+}
 
 export function GoHome() {
   const matchRoute = useMatchRoute()
@@ -44,11 +74,7 @@ export function Btn({ txt, icon: Icon, className, ...props }: BtnProps) {
   )
 }
 
-interface BlockProps {
-  children?: ReactNode
-}
-
-export function Block({ children: _ }: BlockProps) {
+export function Block({ children: _ }: { children: ReactNode }) {
   return <></>
 }
 
@@ -58,5 +84,22 @@ export function NotFound() {
       <p>Error 404: Not found</p>
       <GoHome />
     </>
+  )
+}
+
+export function BaseLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="px-3 py-1.5">
+      <header className="w-fit mx-auto mb-1.5">
+        <TogTheme />
+      </header>
+
+      {children}
+
+      <footer className="w-fit mx-auto mt-5">
+        <GoHome />
+        <ReloadPage />
+      </footer>
+    </div>
   )
 }

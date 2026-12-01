@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppAboutSplatRouteImport } from './routes/_app/about.$'
+import { Route as AppItemsSplatRouteImport } from './routes/_app/items.$'
 
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
@@ -22,32 +22,32 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
-const AppAboutSplatRoute = AppAboutSplatRouteImport.update({
-  id: '/about/$',
-  path: '/about/$',
+const AppItemsSplatRoute = AppItemsSplatRouteImport.update({
+  id: '/items/$',
+  path: '/items/$',
   getParentRoute: () => AppRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
-  '/about/$': typeof AppAboutSplatRoute
+  '/items/$': typeof AppItemsSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
-  '/about/$': typeof AppAboutSplatRoute
+  '/items/$': typeof AppItemsSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
   '/_app/': typeof AppIndexRoute
-  '/_app/about/$': typeof AppAboutSplatRoute
+  '/_app/items/$': typeof AppItemsSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about/$'
+  fullPaths: '/' | '/items/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about/$'
-  id: '__root__' | '/_app' | '/_app/' | '/_app/about/$'
+  to: '/' | '/items/$'
+  id: '__root__' | '/_app' | '/_app/' | '/_app/items/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -70,11 +70,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_app/about/$': {
-      id: '/_app/about/$'
-      path: '/about/$'
-      fullPath: '/about/$'
-      preLoaderRoute: typeof AppAboutSplatRouteImport
+    '/_app/items/$': {
+      id: '/_app/items/$'
+      path: '/items/$'
+      fullPath: '/items/$'
+      preLoaderRoute: typeof AppItemsSplatRouteImport
       parentRoute: typeof AppRouteRoute
     }
   }
@@ -82,12 +82,12 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
-  AppAboutSplatRoute: typeof AppAboutSplatRoute
+  AppItemsSplatRoute: typeof AppItemsSplatRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppIndexRoute: AppIndexRoute,
-  AppAboutSplatRoute: AppAboutSplatRoute,
+  AppItemsSplatRoute: AppItemsSplatRoute,
 }
 
 const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
