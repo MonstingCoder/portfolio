@@ -9,6 +9,17 @@ bun install
 bun --bun run dev
 ```
 
+## Apps
+
+- `/app/chatbot` sends conversations to Claude through a server-side request.
+  Set `ANTHROPIC_API_KEY` in the server environment before using it. The optional
+  `ANTHROPIC_MODEL` variable defaults to `claude-sonnet-5-5`. Never expose the API
+  key through a `VITE_` variable or client-side code.
+- `/app/ip-calc` calculates IPv4 CIDR subnet details.
+- `/app/calc` is a basic arithmetic calculator.
+- `/app/chirper` is an in-memory demo feed; posts disappear when you navigate
+  away, refresh, or close the tab.
+
 # Building For Production
 
 To build this application for production:

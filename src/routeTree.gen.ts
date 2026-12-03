@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppCalcRouteImport } from './routes/app/calc'
+import { Route as AppChatbotRouteImport } from './routes/app/chatbot'
+import { Route as AppChirperRouteImport } from './routes/app/chirper'
+import { Route as AppIpCalcRouteImport } from './routes/app/ip-calc'
 import { Route as AppItemsSplatRouteImport } from './routes/_app/items.$'
 
 const AppRouteRoute = AppRouteRouteImport.update({
@@ -22,6 +26,26 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppCalcRoute = AppCalcRouteImport.update({
+  id: '/app/calc',
+  path: '/app/calc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppChatbotRoute = AppChatbotRouteImport.update({
+  id: '/app/chatbot',
+  path: '/app/chatbot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppChirperRoute = AppChirperRouteImport.update({
+  id: '/app/chirper',
+  path: '/app/chirper',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIpCalcRoute = AppIpCalcRouteImport.update({
+  id: '/app/ip-calc',
+  path: '/app/ip-calc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppItemsSplatRoute = AppItemsSplatRouteImport.update({
   id: '/items/$',
   path: '/items/$',
@@ -30,28 +54,64 @@ const AppItemsSplatRoute = AppItemsSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/app/calc': typeof AppCalcRoute
+  '/app/chatbot': typeof AppChatbotRoute
+  '/app/chirper': typeof AppChirperRoute
+  '/app/ip-calc': typeof AppIpCalcRoute
   '/items/$': typeof AppItemsSplatRoute
 }
 export interface FileRoutesByTo {
+  '/app/calc': typeof AppCalcRoute
+  '/app/chatbot': typeof AppChatbotRoute
+  '/app/chirper': typeof AppChirperRoute
+  '/app/ip-calc': typeof AppIpCalcRoute
   '/': typeof AppIndexRoute
   '/items/$': typeof AppItemsSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
+  '/app/calc': typeof AppCalcRoute
+  '/app/chatbot': typeof AppChatbotRoute
+  '/app/chirper': typeof AppChirperRoute
+  '/app/ip-calc': typeof AppIpCalcRoute
   '/_app/': typeof AppIndexRoute
   '/_app/items/$': typeof AppItemsSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/items/$'
+  fullPaths:
+    | '/'
+    | '/app/calc'
+    | '/app/chatbot'
+    | '/app/chirper'
+    | '/app/ip-calc'
+    | '/items/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/items/$'
-  id: '__root__' | '/_app' | '/_app/' | '/_app/items/$'
+  to:
+    | '/app/calc'
+    | '/app/chatbot'
+    | '/app/chirper'
+    | '/app/ip-calc'
+    | '/'
+    | '/items/$'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/app/calc'
+    | '/app/chatbot'
+    | '/app/chirper'
+    | '/app/ip-calc'
+    | '/_app/'
+    | '/_app/items/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
+  AppCalcRoute: typeof AppCalcRoute
+  AppChatbotRoute: typeof AppChatbotRoute
+  AppChirperRoute: typeof AppChirperRoute
+  AppIpCalcRoute: typeof AppIpCalcRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -69,6 +129,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
+    }
+    '/app/calc': {
+      id: '/app/calc'
+      path: '/app/calc'
+      fullPath: '/app/calc'
+      preLoaderRoute: typeof AppCalcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/chatbot': {
+      id: '/app/chatbot'
+      path: '/app/chatbot'
+      fullPath: '/app/chatbot'
+      preLoaderRoute: typeof AppChatbotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/chirper': {
+      id: '/app/chirper'
+      path: '/app/chirper'
+      fullPath: '/app/chirper'
+      preLoaderRoute: typeof AppChirperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/ip-calc': {
+      id: '/app/ip-calc'
+      path: '/app/ip-calc'
+      fullPath: '/app/ip-calc'
+      preLoaderRoute: typeof AppIpCalcRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/items/$': {
       id: '/_app/items/$'
@@ -96,6 +184,10 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
+  AppCalcRoute: AppCalcRoute,
+  AppChatbotRoute: AppChatbotRoute,
+  AppChirperRoute: AppChirperRoute,
+  AppIpCalcRoute: AppIpCalcRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

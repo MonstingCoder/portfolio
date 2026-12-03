@@ -41,7 +41,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'light dark',
       },
       {
-        title: 'Muhammad Varza Andi Zainuri — Full-Stack Developer',
+        title: 'Varza — Full-Stack Developer',
       },
       {
         name: 'description',
@@ -54,6 +54,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         rel: 'stylesheet',
         href: appCss,
       },
+      { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' },
     ],
   }),
   shellComponent: RootDocument,

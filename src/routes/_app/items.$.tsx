@@ -58,7 +58,7 @@ export const Route = createFileRoute('/_app/items/$')({
   },
 })
 
-// tempat latihan virtualizer, valibot, regex, dan react-router.
+// tempat latihan virtualizer, valibot, regex, dan tanstack-router :
 function RouteComponent() {
   return (
     <>

@@ -2,16 +2,108 @@ import type { LinkComponentProps } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import type { IconType } from 'react-icons/lib'
 
+import { useLayoutEffect, useState } from 'react'
+
 import { Link, useMatchRoute } from '@tanstack/react-router'
 import {
   LuHouse,
   LuLoaderCircle,
+  LuMonitor,
   LuMoon,
   LuRefreshCw,
   LuSun,
 } from 'react-icons/lu'
 import { Route as indexRoute } from './_app'
 
+export function TechnologyTag({
+  icon: Icon,
+  name,
+}: {
+  icon: IconType
+  name: string
+}) {
+  return (
+    <span className="badge badge-outline h-auto gap-1.5 px-2 py-1.5">
+      <Icon aria-hidden="true" className="size-3.5" />
+      {name}
+    </span>
+  )
+}
+
+type ThemePreference = 'light' | 'dark' | 'system'
+
+const themeOptions: {
+  value: ThemePreference
+  label: string
+  icon: IconType
+}[] = [
+  { value: 'light', label: 'Light', icon: LuSun },
+  { value: 'dark', label: 'Dark', icon: LuMoon },
+  { value: 'system', label: 'System', icon: LuMonitor },
+]
+
+const themeStorageKey = 'portfolio-theme'
+
+export function ThemeSelector() {
+  const [theme, setTheme] = useState<ThemePreference>('system')
+  // const [theme, setTheme] = useState<ThemePreference>(() => {
+  //   if (typeof window === 'undefined') return 'system'
+  //   const saved = window.localStorage.getItem(themeStorageKey)
+  //   return saved === 'light' || saved === 'dark' || saved === 'system'
+  //     ? saved
+  //     : 'system'
+  // })
+
+  useLayoutEffect(() => {
+    const savedTheme = window.localStorage.getItem(themeStorageKey)
+    if (
+      savedTheme === 'light' ||
+      savedTheme === 'dark' ||
+      savedTheme === 'system'
+    ) {
+      setTheme(savedTheme)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const applyTheme = () => {
+      document.documentElement.dataset.theme =
+        theme === 'system' ? (colorScheme.matches ? 'dark' : 'light') : theme
+    }
+
+    applyTheme()
+    colorScheme.addEventListener('change', applyTheme)
+    return () => colorScheme.removeEventListener('change', applyTheme)
+  }, [theme])
+
+  function chooseTheme(nextTheme: ThemePreference) {
+    window.localStorage.setItem(themeStorageKey, nextTheme)
+    setTheme(nextTheme)
+  }
+
+  return (
+    <div aria-label="Color theme" className="join" role="group">
+      {themeOptions.map(({ value, label, icon: Icon }) => (
+        <button
+          aria-label={`Use ${label.toLowerCase()} theme`}
+          aria-pressed={theme === value}
+          className={`btn btn-xs join-item sm:btn-sm ${
+            theme === value ? 'btn-primary' : 'btn-ghost'
+          }`}
+          key={value}
+          onClick={() => chooseTheme(value)}
+          type="button"
+        >
+          <Icon aria-hidden="true" className="size-4" />
+          <span className="hidden sm:inline">{label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// my components :
 export function ErrorPage() {
   return (
     <div className="fixed inset-0 flex items-center justify-center">

@@ -12,6 +12,7 @@ export function getRouter() {
     routeTree,
     context,
     scrollRestoration: true,
+    defaultHashScrollIntoView: { behavior: 'smooth', block: 'start' },
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
   })
