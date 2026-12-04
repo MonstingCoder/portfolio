@@ -38,10 +38,10 @@ type ChatMessage = v.InferOutput<typeof messageSchema>
 const sendToClaude = createServerFn({ method: 'POST' })
   .validator((input: unknown) => v.parse(chatInputSchema, input))
   .handler(async ({ data }) => {
-    const apiKey = process.env.ANTHROPIC_API_KEY
+    const apiKey = process.env.CLAUDE_SECRET_KEY
     if (!apiKey) {
       throw new Error(
-        'Claude is not configured yet. Add ANTHROPIC_API_KEY to the server environment and restart the app.',
+        'Claude is not configured yet. Add CLAUDE_SECRET_KEY to the server environment and restart the app.',
       )
     }
 

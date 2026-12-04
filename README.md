@@ -12,7 +12,7 @@ bun --bun run dev
 ## Apps
 
 - `/app/chatbot` sends conversations to Claude through a server-side request.
-  Set `ANTHROPIC_API_KEY` in the server environment before using it. The optional
+  Set `CLAUDE_SECRET_KEY` in `.env` before using it. The optional
   `ANTHROPIC_MODEL` variable defaults to `claude-sonnet-5-5`. Never expose the API
   key through a `VITE_` variable or client-side code.
 - `/app/ip-calc` calculates IPv4 CIDR subnet details.

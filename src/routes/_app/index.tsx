@@ -1,10 +1,13 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { useRef, useState } from 'react'
 import {
   LuArrowDown,
   LuArrowUpRight,
   LuBird,
   LuBot,
   LuCalculator,
+  LuChevronLeft,
+  LuChevronRight,
   LuCloudUpload,
   LuCode,
   LuDatabase,
@@ -21,6 +24,7 @@ import {
 } from 'react-icons/lu'
 import {
   SiBun,
+  SiDaisyui,
   SiGithub,
   SiGo,
   SiHtml5,
@@ -151,7 +155,7 @@ function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
       aria-hidden="true"
       className={`relative grid min-h-52 place-items-center overflow-hidden ${project.color}`}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-base-100/20 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-br from-base-100/20 to-transparent" />
       <span className="absolute left-4 top-4 font-mono text-xs text-base-content/60">
         {project.number}
       </span>
@@ -263,6 +267,23 @@ function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
 }
 
 function Home() {
+  const projectScrollerRef = useRef<HTMLDivElement>(null)
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0)
+  const projectCount = projects.length + 1
+
+  function moveProject(direction: -1 | 1) {
+    const nextIndex = Math.max(
+      0,
+      Math.min(projectCount - 1, activeProjectIndex + direction),
+    )
+    setActiveProjectIndex(nextIndex)
+    projectScrollerRef.current?.children[nextIndex]?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'start',
+    })
+  }
+
   return (
     <>
       <section
@@ -470,56 +491,148 @@ function Home() {
               Ideas made <span className="text-primary">tangible.</span>
             </h2>
           </div>
-          <a
-            className="link link-hover inline-flex items-center gap-2 text-sm"
-            href="https://github.com/MonstingCoder"
-            rel="noreferrer"
-            target="_blank"
-          >
-            More on GitHub <LuArrowUpRight aria-hidden="true" />
-          </a>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => {
-            const ProjectIcon = project.icon
-            return (
-              <Link
-                aria-label={`Open ${project.name}`}
-                className="card group overflow-hidden border border-base-300 bg-base-100 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                key={project.number}
-                to={project.to}
+          <div className="flex items-center gap-3">
+            <a
+              className="link link-hover hidden items-center gap-2 text-sm sm:inline-flex"
+              href="https://github.com/MonstingCoder"
+              rel="noreferrer"
+              target="_blank"
+            >
+              More on GitHub <LuArrowUpRight aria-hidden="true" />
+            </a>
+            <div className="join">
+              <button
+                aria-label="Previous project"
+                className="btn btn-outline btn-sm join-item btn-square"
+                disabled={activeProjectIndex === 0}
+                onClick={() => moveProject(-1)}
+                type="button"
               >
-                <ProjectPreview project={project} />
-                <div className="card-body gap-3 p-5">
-                  <span className="badge badge-ghost w-fit gap-1.5">
-                    <ProjectIcon aria-hidden="true" />
-                    {project.type}
-                  </span>
-                  <h3 className="card-title">{project.name}</h3>
-                  <p className="text-sm leading-6 text-base-content/70">
-                    {project.description}
-                  </p>
-                  <ul
-                    aria-label="Technology stack"
-                    className="mt-1 flex list-none flex-wrap gap-2 p-0"
+                <LuChevronLeft aria-hidden="true" className="size-5" />
+              </button>
+              <button
+                aria-label="Next project"
+                className="btn btn-outline btn-sm join-item btn-square"
+                disabled={activeProjectIndex === projectCount - 1}
+                onClick={() => moveProject(1)}
+                type="button"
+              >
+                <LuChevronRight aria-hidden="true" className="size-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="-mx-4 overflow-hidden px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+          <div
+            className="flex snap-x snap-mandatory gap-5 scroll-smooth"
+            ref={projectScrollerRef}
+          >
+            {projects.map((project) => {
+              const ProjectIcon = project.icon
+              return (
+                <Link
+                  aria-label={`Open ${project.name}`}
+                  className="card w-[min(85vw,24rem)] shrink-0 snap-start overflow-hidden border border-base-300 bg-base-100 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  key={project.number}
+                  to={project.to}
+                >
+                  <ProjectPreview project={project} />
+                  <div className="card-body gap-3 p-5">
+                    <span className="badge badge-ghost w-fit gap-1.5">
+                      <ProjectIcon aria-hidden="true" />
+                      {project.type}
+                    </span>
+                    <h3 className="card-title">{project.name}</h3>
+                    <p className="text-sm leading-6 text-base-content/70">
+                      {project.description}
+                    </p>
+                    <ul
+                      aria-label="Technology stack"
+                      className="mt-1 flex list-none flex-wrap gap-2 p-0"
+                    >
+                      {project.stack.map(({ name, icon }) => (
+                        <li key={name}>
+                          <TechnologyTag icon={icon} name={name} />
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="mt-1 inline-flex items-center gap-2 text-sm font-medium text-primary">
+                      Open app
+                      <LuArrowUpRight
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                      />
+                    </span>
+                  </div>
+                </Link>
+              )
+            })}
+            <article className="card w-[min(85vw,24rem)] shrink-0 snap-start overflow-hidden border border-base-300 bg-base-100 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
+              <figure className="relative min-h-52 overflow-hidden bg-base-200">
+                <img
+                  alt="Cipta Karya inventory system dashboard and overview"
+                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-300 hover:scale-105"
+                  height="1440"
+                  loading="lazy"
+                  src="/img/sistem-inventaris-cipta-karya.jpeg"
+                  width="2631"
+                />
+              </figure>
+              <div className="card-body gap-3 p-5">
+                <span className="badge badge-ghost w-fit gap-1.5">
+                  <LuDatabase aria-hidden="true" />
+                  Inventory management
+                </span>
+                <h3 className="card-title break-all">
+                  sistem-inventaris-cipta-karya
+                </h3>
+                <p className="text-sm leading-6 text-base-content/70">
+                  Cipta Karya inventory management system, split into frontend
+                  and backend repositories.
+                </p>
+                <ul
+                  aria-label="Backend technology stack"
+                  className="flex list-none flex-wrap gap-2 p-0"
+                >
+                  {[
+                    { name: 'React', icon: SiReact },
+                    { name: 'TanStack Router', icon: SiTanstack },
+                    { name: 'Tailwind CSS', icon: SiTailwindcss },
+                    { name: 'DaisyUI', icon: SiDaisyui },
+                    { name: 'Valibot', icon: LuShieldCheck },
+                    { name: 'Go', icon: SiGo },
+                    { name: 'GORM', icon: LuDatabase },
+                  ].map(({ name, icon }) => (
+                    <li key={name}>
+                      <TechnologyTag icon={icon} name={name} />
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  <a
+                    className="btn btn-primary btn-sm flex-1"
+                    href="https://github.com/MonstingCoder/manajemen-stok-barang-ciptakarya-frontend"
+                    rel="noreferrer"
+                    target="_blank"
                   >
-                    {project.stack.map(({ name, icon }) => (
-                      <li key={name}>
-                        <TechnologyTag icon={icon} name={name} />
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="mt-1 inline-flex items-center gap-2 text-sm font-medium text-primary">
-                    Open app
-                    <LuArrowUpRight
-                      aria-hidden="true"
-                      className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
-                  </span>
+                    <LuGithub aria-hidden="true" />
+                    Frontend
+                    <LuArrowUpRight aria-hidden="true" />
+                  </a>
+                  <a
+                    className="btn btn-outline btn-sm flex-1"
+                    href="https://github.com/MonstingCoder/manajemen-stok-barang-ciptakarya-backend"
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <LuGithub aria-hidden="true" />
+                    Backend
+                    <LuArrowUpRight aria-hidden="true" />
+                  </a>
                 </div>
-              </Link>
-            )
-          })}
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
