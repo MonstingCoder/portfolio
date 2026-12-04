@@ -75,10 +75,15 @@ function RouteComponent() {
         <Comp10 />
         <Comp11 />
         <Comp12 />
+        <Comp13 />
       </Block>
-      <Comp13 />
+      <Comp14 />
     </>
   )
+}
+
+function Comp14() {
+  return <p>hello world</p>
 }
 
 function Comp13() {
