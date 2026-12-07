@@ -7,13 +7,28 @@ export const Route = createFileRoute('/_app/')({ component: Home })
 function Home() {
   return (
     <>
-      <p>Hello: {Route.fullPath}</p>
+      <p>Hello from index!</p>
       <Btn
-        className="mt-5"
-        txt="To About page"
+        txt="To posts page"
         icon={() => <LuArrowRight size={20} />}
+        className="mt-5"
 
-        from={Route.path}
+        to="/posts"
+      />
+      <br />
+      <Btn
+        txt="To about page"
+        icon={() => <LuArrowRight size={20} />}
+        className="mt-5"
+
+        to="/about"
+      />
+      <br />
+      <Btn
+        txt="To items page"
+        icon={() => <LuArrowRight size={20} />}
+        className="mt-5"
+
         to="/items/$"
         params={{ _splat: 'macbook/m6/max' }}
         search={{

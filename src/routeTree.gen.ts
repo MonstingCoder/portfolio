@@ -11,7 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppAboutRouteImport } from './routes/_app/about'
+import { Route as AppPostsRouteRouteImport } from './routes/_app/posts/route'
 import { Route as AppItemsSplatRouteImport } from './routes/_app/items.$'
+import { Route as AppPostsIndexRouteImport } from './routes/_app/posts/index'
+import { Route as AppPostsIdRouteImport } from './routes/_app/posts/$id'
 
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
@@ -22,32 +26,71 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppAboutRoute = AppAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPostsRouteRoute = AppPostsRouteRouteImport.update({
+  id: '/posts',
+  path: '/posts',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppItemsSplatRoute = AppItemsSplatRouteImport.update({
   id: '/items/$',
   path: '/items/$',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppPostsIndexRoute = AppPostsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppPostsRouteRoute,
+} as any)
+const AppPostsIdRoute = AppPostsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppPostsRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/posts': typeof AppPostsRouteRouteWithChildren
+  '/about': typeof AppAboutRoute
   '/items/$': typeof AppItemsSplatRoute
+  '/posts/$id': typeof AppPostsIdRoute
+  '/posts/': typeof AppPostsIndexRoute
 }
 export interface FileRoutesByTo {
+  '/about': typeof AppAboutRoute
   '/': typeof AppIndexRoute
   '/items/$': typeof AppItemsSplatRoute
+  '/posts/$id': typeof AppPostsIdRoute
+  '/posts': typeof AppPostsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
+  '/_app/posts': typeof AppPostsRouteRouteWithChildren
+  '/_app/about': typeof AppAboutRoute
   '/_app/': typeof AppIndexRoute
   '/_app/items/$': typeof AppItemsSplatRoute
+  '/_app/posts/$id': typeof AppPostsIdRoute
+  '/_app/posts/': typeof AppPostsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/items/$'
+  fullPaths: '/' | '/posts' | '/about' | '/items/$' | '/posts/$id' | '/posts/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/items/$'
-  id: '__root__' | '/_app' | '/_app/' | '/_app/items/$'
+  to: '/about' | '/' | '/items/$' | '/posts/$id' | '/posts'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_app/posts'
+    | '/_app/about'
+    | '/_app/'
+    | '/_app/items/$'
+    | '/_app/posts/$id'
+    | '/_app/posts/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -70,6 +113,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/about': {
+      id: '/_app/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AppAboutRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/posts': {
+      id: '/_app/posts'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof AppPostsRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/items/$': {
       id: '/_app/items/$'
       path: '/items/$'
@@ -77,15 +134,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppItemsSplatRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/posts/': {
+      id: '/_app/posts/'
+      path: '/'
+      fullPath: '/posts/'
+      preLoaderRoute: typeof AppPostsIndexRouteImport
+      parentRoute: typeof AppPostsRouteRoute
+    }
+    '/_app/posts/$id': {
+      id: '/_app/posts/$id'
+      path: '/$id'
+      fullPath: '/posts/$id'
+      preLoaderRoute: typeof AppPostsIdRouteImport
+      parentRoute: typeof AppPostsRouteRoute
+    }
   }
 }
 
+interface AppPostsRouteRouteChildren {
+  AppPostsIdRoute: typeof AppPostsIdRoute
+  AppPostsIndexRoute: typeof AppPostsIndexRoute
+}
+
+const AppPostsRouteRouteChildren: AppPostsRouteRouteChildren = {
+  AppPostsIdRoute: AppPostsIdRoute,
+  AppPostsIndexRoute: AppPostsIndexRoute,
+}
+
+const AppPostsRouteRouteWithChildren = AppPostsRouteRoute._addFileChildren(
+  AppPostsRouteRouteChildren,
+)
+
 interface AppRouteRouteChildren {
+  AppPostsRouteRoute: typeof AppPostsRouteRouteWithChildren
+  AppAboutRoute: typeof AppAboutRoute
   AppIndexRoute: typeof AppIndexRoute
   AppItemsSplatRoute: typeof AppItemsSplatRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppPostsRouteRoute: AppPostsRouteRouteWithChildren,
+  AppAboutRoute: AppAboutRoute,
   AppIndexRoute: AppIndexRoute,
   AppItemsSplatRoute: AppItemsSplatRoute,
 }

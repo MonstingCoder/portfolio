@@ -30,7 +30,11 @@ export function Spinner() {
 
 export function ReloadPage() {
   return (
-    <Link to="." reloadDocument className="btn btn-info btn-link">
+    <Link
+      className="btn btn-link btn-neutral text-base-content"
+      to="."
+      reloadDocument
+    >
       <LuRefreshCw size={30} />
     </Link>
   )
@@ -90,15 +94,15 @@ export function NotFound() {
 export function BaseLayout({ children }: { children: ReactNode }) {
   return (
     <div className="px-3 py-1.5">
-      <header className="w-fit mx-auto mb-1.5">
+      <header className="mb-1.5 w-fit mx-auto">
         <TogTheme />
+        <ReloadPage />
       </header>
 
       {children}
 
       <footer className="w-fit mx-auto mt-5">
         <GoHome />
-        <ReloadPage />
       </footer>
     </div>
   )

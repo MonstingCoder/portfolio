@@ -83,7 +83,7 @@ function RouteComponent() {
 }
 
 function Comp14() {
-  return <p>hello world</p>
+  return <p>Hello from items!</p>
 }
 
 function Comp13() {

@@ -15,15 +15,6 @@ import { ErrorPage, NotFound, Spinner } from './-comps'
 
 interface MyRouterContext {
   queryClient: QueryClient
-
-  // my ulah :
-  auth: {
-    isAuthed: boolean
-    user: {
-      name: string
-      role: 'user' | 'admin'
-    }
-  }
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
