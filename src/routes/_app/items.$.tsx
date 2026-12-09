@@ -83,7 +83,29 @@ function RouteComponent() {
 }
 
 function Comp14() {
-  return <p>Hello from items!</p>
+  const [fName, setFName] = useState('')
+  const [lName, setLName] = useState('')
+  const name = `${fName} ${lName}`
+
+  return (
+    <>
+      <input
+        className="input"
+        placeholder="Input firstname..."
+
+        onChange={(e) => setFName(e.target.value)}
+      />
+      <br />
+      <input
+        className="input"
+        placeholder="Input lastname..."
+
+        onChange={(e) => setLName(e.target.value)}
+      />
+
+      <p className="mt-5">Fullname: {name}</p>
+    </>
+  )
 }
 
 function Comp13() {

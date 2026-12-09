@@ -9,6 +9,14 @@ function Home() {
     <>
       <p>Hello from index!</p>
       <Btn
+        txt="To hello api"
+        icon={() => <LuArrowRight size={20} />}
+        className="mt-5"
+
+        to="/api/hello"
+      />
+      <br />
+      <Btn
         txt="To posts page"
         icon={() => <LuArrowRight size={20} />}
         className="mt-5"
